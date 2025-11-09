@@ -1,0 +1,60 @@
+import java.util.Scanner;
+import java.text.NumberFormat;
+import java.util.Locale;
+
+public class HitungGajiKaryawan {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        String golongan;
+        int jamLembur;
+        double gajiPokok = 0, gajiLembur = 0, jumlahPenghasilan;
+
+        // Formatter untuk format Rupiah
+        NumberFormat rupiah = NumberFormat.getInstance(new Locale("id", "ID"));
+
+        // Input
+        System.out.print("Masukkan Golongan (A/B/C): ");
+        golongan = input.nextLine().toUpperCase();
+
+        System.out.print("Masukkan Jam Lembur: ");
+        jamLembur = input.nextInt();
+
+        // Tentukan gaji pokok berdasarkan golongan
+        if (golongan.equals("A")) {
+            gajiPokok = 5000000;
+        } else if (golongan.equals("B")) {
+            gajiPokok = 6500000;
+        } else if (golongan.equals("C")) {
+            gajiPokok = 9500000;
+        } else {
+            System.out.println("Golongan tidak valid!");
+            System.exit(0);
+        }
+
+        // Hitung gaji lembur
+        if (jamLembur == 1) {
+            gajiLembur = 0.30 * gajiPokok;
+        } else if (jamLembur == 2) {
+            gajiLembur = 0.32 * gajiPokok;
+        } else if (jamLembur == 3) {
+            gajiLembur = 0.34 * gajiPokok;
+        } else if (jamLembur == 4) {
+            gajiLembur = 0.36 * gajiPokok;
+        } else if (jamLembur >= 5) {
+            gajiLembur = 0.38 * gajiPokok;
+        } else {
+            gajiLembur = 0;
+        }
+
+        // Jumlah penghasilan
+        jumlahPenghasilan = gajiPokok + gajiLembur;
+
+        // Output hasil
+        System.out.println("\n=== HASIL PERHITUNGAN GAJI ===");
+        System.out.println("Golongan Karyawan : " + golongan);
+        System.out.println("Gaji Pokok : Rp " + rupiah.format(gajiPokok));
+        System.out.println("Gaji Lembur : Rp " + rupiah.format(gajiLembur));
+        System.out.println("Jumlah Penghasilan : Rp " + rupiah.format(jumlahPenghasilan));
+    }
+}
